@@ -1,0 +1,60 @@
+.pin-show-layout {
+  background: #f9fafb;
+}
+.pins{
+    max-width: 100vh;
+    height: auto;
+    display: grid;
+    justify-content: center;
+    align-content: center;
+}
+.pin-show-container {
+      display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin: auto;
+    padding-left: 100px;
+}
+.pin-show-layout .navigation {
+position: fixed;
+  left: 0;
+  top: 0;
+  width: 3%;
+  height: 100vh;
+  background: lightpink;
+}
+.show-pins-card{
+    display: flex;
+    margin: 2em auto;
+    max-width: 1000px;
+    width: 100%;
+    justify-content: center;
+    align-self: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+}
+.show-image-container{
+    flex: 1;
+    padding: 20px 25px;
+}
+.show-pins-details{
+    flex: 1;
+    padding: 20px 25px;
+    display: flex;
+    margin: 10px;
+    flex-direction: column;
+}
+.pin-content{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.pin-title {
+  position: relative;
+  align-self: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  z-index: 2;
+}

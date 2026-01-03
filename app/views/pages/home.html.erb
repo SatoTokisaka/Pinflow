@@ -1,0 +1,109 @@
+<div class="login-wall-container">
+    <div class="login-wall-content">
+        <div class="login-wall-header">
+            <h1>Access Required</h1>
+            <p>Please log in to continue</p>
+        </div>
+
+        <div class="login-wall-buttons">
+            <%= link_to "Log In", new_user_session_path, class: "btn btn-login" %>
+            <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-signup" %>
+        </div>
+
+        <div class="login-wall-footer">
+            <p>Don't have an account? <strong>Sign up today!</strong></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-wall-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .login-wall-content {
+        text-align: center;
+        background: white;
+        padding: 60px 40px;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .login-wall-header h1 {
+        margin: 0 0 10px;
+        color: #333;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .login-wall-header p {
+        margin: 0 0 30px;
+        color: #666;
+        font-size: 16px;
+    }
+
+    .login-wall-buttons {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-login {
+        background: #667eea;
+        color: white;
+    }
+
+    .btn-login:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-signup {
+        background: #f0f0f0;
+        color: #333;
+        border: 2px solid #667eea;
+    }
+
+    .btn-signup:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .login-wall-footer p {
+        margin: 0;
+        color: #999;
+        font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .login-wall-content {
+            padding: 40px 25px;
+        }
+
+        .login-wall-buttons {
+            flex-direction: column;
+        }
+    }
+</style>

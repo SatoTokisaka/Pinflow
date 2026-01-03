@@ -1,0 +1,171 @@
+<div class="form-container">
+  <div class="form-card">
+    <h1>Create a New Pin</h1>
+    
+    <%= form_with(model: pin, local: true) do |form| %>
+      <% if pin.errors.any? %>
+        <div class="error-messages">
+          <h2><%= pluralize(pin.errors.count, "error") %> prohibited this pin:</h2>
+          <ul>
+            <% pin.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= form.label :image, "Upload Image" %>
+        <%= form.file_field :image, class: "file-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :video, "Upload Image" %>
+        <%= form.file_field :video, class: "file-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :title %>
+        <%= form.text_field :title, placeholder: "Add a title", class: "text-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :description %>
+        <%= form.text_area :description, placeholder: "Tell more about your pin", class: "textarea-input", rows: 4 %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :destination %>
+        <%= form.url_field :destination, placeholder: "https://example.com", class: "text-input" %>
+      </div>
+
+      <div class="form-actions">
+        <%= form.submit "Create Pin", class: "btn-primary" %>
+        <%= link_to "Cancel", pins_path, class: "btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<style>
+  .form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width:100vh;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .form-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .form-card h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #222;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+  }
+
+  .text-input,
+  .textarea-input,
+  .file-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+  }
+
+  .text-input:focus,
+  .textarea-input:focus,
+  .file-input:focus {
+    outline: none;
+    border-color: #e60023;
+    box-shadow: 0 0 0 3px rgba(230, 0, 35, 0.1);
+  }
+
+  .textarea-input {
+    resize: vertical;
+  }
+
+  .error-messages {
+    background-color: #ffe0e0;
+    border: 1px solid #ff6b6b;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    color: #d32f2f;
+  }
+
+  .error-messages h2 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .error-messages ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background-color: #e60023;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #c50720;
+  }
+
+  .btn-secondary {
+    background-color: #e9e9e9;
+    color: #222;
+  }
+
+  .btn-secondary:hover {
+    background-color: #d9d9d9;
+  }
+</style>

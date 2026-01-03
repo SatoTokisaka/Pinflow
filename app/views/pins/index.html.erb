@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Pins" %>
+
+<div class="pin-container">
+  <% @pins.each do |pin| %>
+    <div class= "pin-card">
+      <%= render pin %>
+    </div>
+    <% end %>
+</div>

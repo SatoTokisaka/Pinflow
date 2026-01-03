@@ -1,0 +1,31 @@
+<nav class="navigation">
+    <div class="navigation-container">
+        <%= link_to root_path, class: "text-xl font-bold" do %>
+            <i class="material-icons">Google</i>
+        <% end %>
+        <div class="content-container">
+
+            <%= link_to root_path, class: "nav-link" do %>
+              <i class="material-icons">home</i>
+            <% end %>
+            <%= link_to "#", class: "nav-link" do %>
+                <i class="material-icons">explore</i>
+            <% end %>
+            <%= link_to new_pin_path, class: "nav-link" do %>
+                <i class="material-icons">add</i>
+            <% end %>
+            <%= link_to "#", class: "nav-link" do %>
+                <i class="material-icons"> notifications</i> 
+            <% end %>
+            <%= link_to "#", class: "nav-link" do %>
+            <i class="material-icons"> message</i>
+            <% end %>
+
+            <% if user_signed_in?%>
+            <%= link_to user_path(current_user.id), class: "nav-link" do %>
+                <i class="material-icons"> person</i>
+            <% end %>
+            <% end%>
+        </div>
+    </div>
+</nav>

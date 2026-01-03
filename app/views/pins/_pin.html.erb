@@ -1,0 +1,12 @@
+<div id="<%= dom_id pin %>">
+
+  <div>
+    <%= link_to pin_path(pin) do %>
+      <% if pin.image.attached? %>
+        <%= image_tag pin.image, style: "max-width: 100%;"%>
+      <% elsif pin.video.attached? %>
+        <%= video_tag pin.video, controls: true, style: "max-width: 100%;" %>
+      <% end %>
+    <%end%>
+    </div>
+</div>

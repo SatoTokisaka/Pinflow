@@ -1,0 +1,27 @@
+<div class="comment-box">
+    <div class="com">
+      <div class="pin-pp">
+        <%= link_to user_path(@pin.user) do%>
+          <% if @pin.user.avatar.attached?%>
+            <%= image_tag @pin.user.avatar, style: "width:25px; border-radius:50%;" %>
+          <%else%>
+            <%= image_tag "https://www.reddit.com/r/cosplay/comments/1q26sx6/my_maid_layla_cosplay_from_genshin_impact/#lightbox.html",
+            style: "width:25px; border-radius:40px; object-fit: cover;"%>
+          <% end %>
+        <% end%>
+      </div>
+      <%= link_to user_path(comment.user) do %>
+        <strong><%= comment.user.display_name %></strong>
+      <% end %>
+      <p><%= comment.body %></p>
+    </div>
+
+  <div class="Delete">
+  <% if comment.user == current_user %>
+    <%= button_to "Delete",
+          pin_comment_path(comment.pin, comment),
+          method: :delete %>
+  <% end %>
+  </div>
+</div>
+

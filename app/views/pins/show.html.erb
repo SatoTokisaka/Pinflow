@@ -1,0 +1,83 @@
+<p style="color: green"><%= notice %></p>
+
+<div class="show-pins-card"> 
+  <div class="show-image-container">
+      <% if @pin.image.attached? %>
+        <%= image_tag @pin.image,class:"pin-content", style: "max-width: 100%;"%>
+      <% elsif @pin.video.attached? %>
+        <%= video_tag @pin.video, controls: true, class:"pin-content", style: "max-width: 100%;" %>
+      <% end %>
+    </div>
+
+    <div class="show-pins-details">
+      <div class="pin-title">
+        <strong><%= @pin.title %></strong>
+      </div>
+       <div class="pin-title">
+        <strong><%= @pin.body %></strong>
+      </div>
+       <div class="pin-title">
+        <%= link_to user_path(@pin.user) do%>
+          <strong><%= @pin.user.display_name %></strong>
+          <% if @pin.user.avatar.attached?%>
+            <%= image_tag @pin.user.avatar, style: "width:25px; border-radius:40px;" %>
+          <%else%>
+            <%= image_tag "https://cosplaytele.com/wp-content/uploads/2025/12/Byoru-cosplay-Sword-Maiden-Goblin-Slayer-32_result.webp",
+            style: "width:25px; border-radius:40px; object-fit: cover;"%>
+          <% end %>
+        <% end%>
+      </div>
+      <div class="comment-container">
+              <%= render @pin.comments %>
+              <hr>
+        </div>
+        
+      <div class="like-comment-container">
+
+          <!-- LIKE -->
+          <div class="pin-like-container">
+            <% if user_signed_in? %>
+              <% if current_user.voted_for?(@pin) %>
+                <%= button_to pin_vote_path(@pin), method: :delete, class: "like-button" do %>
+                  <i class="material-icons">favorite</i>
+                <% end %>
+              <% else %>
+                <%= button_to like_pin_vote_path(@pin), method: :post, class: "like-button" do %>
+                  <i class="material-icons">favorite_border</i>
+                <% end %>
+              <% end %>
+            <% else %>
+              <p>log in</p>
+            <% end %>
+          </div>
+        
+          <!-- COMMENT -->
+          <div class="pin-comment-container">
+            <% if user_signed_in? %>
+              <%= form_with model: [@pin, Comment.new], local: true do |f| %>
+                <%= f.text_area :body, placeholder: "Add a comment…" %>
+                <%= f.submit "Post" %>
+              <% end %>
+            <% else %>
+              <p>log in to comment</p>
+            <% end %>
+          </div>
+        
+        </div>
+        
+    </div>
+</div>
+<div>
+  <%= link_to "Edit this pin", edit_pin_path(@pin) %> |
+  <%= link_to "Back to pins", pins_path %>
+
+  <%= button_to "Destroy this pin", @pin, method: :delete %>
+</div>
+
+  <div class="pin-container">
+      <% @related_pins.each do |pin|%>
+      <div class="pin-card">
+      <%= render pin %>
+      </div>
+      <% end %>
+  </div>
