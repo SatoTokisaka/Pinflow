@@ -28,7 +28,7 @@ gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 
-gem 'friendly_id', '~> 5.5.0'
+gem 'friendly_id', '~> 5.6.0'
 gem 'acts_as_votable', '~> 0.10.0'
 
 # Reduces boot times through caching; required in config/boot.rb
