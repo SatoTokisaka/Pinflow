@@ -11,6 +11,7 @@ class User < ApplicationRecord
 
   has_many :pins, dependent: :destroy
   has_one_attached :avatar
+  has_one_attached :banner
   has_many :comments, dependent: :destroy
 
   validates :username, presence: true,
