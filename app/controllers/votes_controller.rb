@@ -6,8 +6,8 @@ class VotesController < ApplicationController
     @pin.liked_by(current_user) unless current_user.voted_for?(@pin)
 
     respond_to do |format|
+      format.turbo_stream { render :update }
       format.html { redirect_to @pin }
-      format.json { render json: { likes: @pin.cached_votes_up } }
     end
   end
 
@@ -15,8 +15,8 @@ class VotesController < ApplicationController
     @pin.unliked_by(current_user) if current_user.voted_for?(@pin)
 
     respond_to do |format|
+      format.turbo_stream { render :update }
       format.html { redirect_to @pin }
-      format.json { render json: { likes: @pin.cached_votes_up } }
     end
   end
 

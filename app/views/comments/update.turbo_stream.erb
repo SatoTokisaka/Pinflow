@@ -1,0 +1,11 @@
+<%= turbo_stream.append "comments" do %>
+  <%= render @comment %>
+<% end %>
+
+<%= turbo_stream.replace "new_comment" do %>
+  <%= render "comments/comment_form", pin: @pin, comment: Comment.new %>
+<% end %>
+
+<% if @comment&.destroyed? %>
+  <%= turbo_stream.remove dom_id(@comment) %>
+<% end %>

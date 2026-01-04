@@ -1,27 +1,31 @@
-<div class="comment-box">
-    <div class="com">
-      <div class="pin-pp">
-        <%= link_to user_path(@pin.user) do%>
-          <% if @pin.user.avatar.attached?%>
-            <%= image_tag @pin.user.avatar, style: "width:100%; border-radius:50%;" %>
-          <%else%>
-            <%= image_tag "https://cosplaytele.com/wp-content/uploads/2025/11/Yaokoututu-cosplay-The-Shorekeeper-Wuthering-Waves-8_result.webp",
-            style: "width:25px; border-radius:40px; object-fit: cover;"%>
-          <% end %>
-        <% end%>
-      </div>
+<div id="<%= dom_id(comment) %>" class="comment-box">
+  <div class="com">
+    <div class="pin-pp">
       <%= link_to user_path(comment.user) do %>
-        <strong><%= comment.user.display_name %></strong>
+        <% if comment.user.avatar.attached? %>
+          <%= image_tag comment.user.avatar,
+                style: "width:100%; border-radius:50%;" %>
+        <% else %>
+          <%= image_tag "https://cosplaytele.com/wp-content/uploads/2025/11/Yaokoututu-cosplay-The-Shorekeeper-Wuthering-Waves-8_result.webp",
+                style: "width:25px; border-radius:40px; object-fit: cover;" %>
+        <% end %>
       <% end %>
-      <p><%= comment.body %></p>
     </div>
 
-  <div class="Delete">
-  <% if comment.user == current_user %>
-    <%= button_to "Delete",
-          pin_comment_path(comment.pin, comment),
-          method: :delete %>
-  <% end %>
+    <%= link_to user_path(comment.user) do %>
+      <strong><%= comment.user.display_name %></strong>
+    <% end %>
+
+    <p><%= comment.body %></p>
   </div>
+
+  <% if comment.user == current_user %>
+    <div class="Delete">
+      <%= button_to "Delete",
+            pin_comment_path(comment.pin, comment),
+            method: :delete,
+            form: { data: { turbo_confirm: "Delete this comment?" } } %>
+    </div>
+  <% end %>
 </div>
 

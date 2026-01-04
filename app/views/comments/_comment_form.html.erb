@@ -1,0 +1,10 @@
+<div>
+    <% if user_signed_in? %>
+      <%= form_with model: [@pin, Comment.new], local: true do |f| %>
+        <%= f.text_area :body, placeholder: "Add a comment…" %>
+        <%= f.submit "Post" %>
+      <% end %>
+    <% else %>
+      <p>log in to comment</p>
+    <% end %>
+</div>

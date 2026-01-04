@@ -1,0 +1,15 @@
+<turbo-frame id="pin_vote_<%= @pin.id%>">   
+    <% if user_signed_in? %>
+        <% if current_user.voted_for?(@pin) %>
+          <%= button_to pin_vote_path(@pin), method: :delete, class: "like-button" do %>
+            <i class="material-icons">favorite</i>
+          <% end %>
+        <% else %>
+          <%= button_to like_pin_vote_path(@pin), method: :post, class: "like-button" do %>
+            <i class="material-icons">favorite_border</i>
+          <% end %>
+        <% end %>
+      <% else %>
+        <p>log in</p>
+      <% end %>
+</turbo-frame>
