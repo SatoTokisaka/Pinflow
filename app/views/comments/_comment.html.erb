@@ -3,9 +3,9 @@
       <div class="pin-pp">
         <%= link_to user_path(@pin.user) do%>
           <% if @pin.user.avatar.attached?%>
-            <%= image_tag @pin.user.avatar, style: "width:25px; border-radius:50%;" %>
+            <%= image_tag @pin.user.avatar, style: "width:100%; border-radius:50%;" %>
           <%else%>
-            <%= image_tag "https://www.reddit.com/r/cosplay/comments/1q26sx6/my_maid_layla_cosplay_from_genshin_impact/#lightbox.html",
+            <%= image_tag "https://cosplaytele.com/wp-content/uploads/2025/11/Yaokoututu-cosplay-The-Shorekeeper-Wuthering-Waves-8_result.webp",
             style: "width:25px; border-radius:40px; object-fit: cover;"%>
           <% end %>
         <% end%>
